@@ -5,6 +5,7 @@ import {
   Activity,
   Binary,
   Database,
+  Cpu,
   ChevronLeft,
   ChevronRight,
   Plane,
@@ -56,6 +57,12 @@ const NAV_ITEMS: NavItem[] = [
     id: 'datasets',
     label: 'Dataset Explorer',
     icon: <Database size={18} />,
+    status: 'active',
+  },
+  {
+    id: 'live-prediction',
+    label: 'Live Prediction',
+    icon: <Cpu size={18} />,
     status: 'active',
   },
 ];

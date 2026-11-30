@@ -34,6 +34,12 @@ vi.mock('../src/features/feature-intelligence/FeatureIntelligencePage', () => ({
   ),
 }));
 
+vi.mock('../src/features/live-prediction/LivePredictionPage', () => ({
+  LivePredictionPage: ({ selectedDataset }: { selectedDataset: string }) => (
+    <div data-testid="page-live-prediction">Live Prediction Screen ({selectedDataset})</div>
+  ),
+}));
+
 // Mock predictions array (30 items to test pagination)
 const mockPredictions: PredictionRecord[] = Array.from({ length: 30 }, (_, i) => ({
   dataset: 'FD001',
@@ -484,6 +490,12 @@ describe('AeroRUL Stage 2 UI Interaction & Component Regression Tests', () => {
       fireEvent.click(featuresNavItem);
       expect(screen.getByTestId('page-features')).toBeDefined();
       expect(window.location.search).toContain('view=features');
+
+      // 9. Navigate to Live Prediction
+      const liveNavItem = screen.getByText(/Live Prediction/i);
+      fireEvent.click(liveNavItem);
+      expect(screen.getByTestId('page-live-prediction')).toBeDefined();
+      expect(window.location.search).toContain('view=live-prediction');
 
       unmount();
     });
