@@ -6,6 +6,7 @@ import { EnginePredictionsPage } from './features/predictions/EnginePredictionsP
 import { ModelEvaluationPage } from './features/models/ModelEvaluationPage';
 import { FeatureIntelligencePage } from './features/feature-intelligence/FeatureIntelligencePage';
 import { DatasetExplorerPage } from './features/datasets/DatasetExplorerPage';
+import { LivePredictionPage } from './features/live-prediction/LivePredictionPage';
 
 function getInitialDataset(): DatasetId {
   try {
@@ -29,6 +30,9 @@ function getInitialView(): AppView {
     }
     if (raw === 'datasets' || raw === 'dataset' || raw === 'data') {
       return 'datasets';
+    }
+    if (raw === 'live-prediction' || raw === 'live' || raw === 'predict') {
+      return 'live-prediction';
     }
     const v = raw as AppView | null;
     if (v && VALID_VIEWS.includes(v)) {
@@ -109,6 +113,8 @@ export const App: React.FC = () => {
         <FeatureIntelligencePage selectedDataset={selectedDataset} />
       ) : currentView === 'datasets' ? (
         <DatasetExplorerPage selectedDataset={selectedDataset} onSelectDataset={handleSelectDataset} />
+      ) : currentView === 'live-prediction' ? (
+        <LivePredictionPage selectedDataset={selectedDataset} onSelectDataset={handleSelectDataset} />
       ) : (
         <OverviewDashboard selectedDataset={selectedDataset} />
       )}

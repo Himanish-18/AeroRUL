@@ -49,6 +49,8 @@ export const TopBar: React.FC<TopBarProps> = ({
                 ? 'Feature Intelligence'
                 : currentView === 'datasets'
                 ? 'Dataset Explorer'
+                : currentView === 'live-prediction'
+                ? 'Live Prediction'
                 : isPredictions
                 ? 'Engine Predictions'
                 : 'Evaluation overview'}
@@ -70,6 +72,8 @@ export const TopBar: React.FC<TopBarProps> = ({
                 ? 'Training-Derived'
                 : currentView === 'datasets'
                 ? 'Raw Dataset'
+                : currentView === 'live-prediction'
+                ? 'Frozen Model API'
                 : 'Official Test'}
             </span>
           </div>
@@ -80,6 +84,8 @@ export const TopBar: React.FC<TopBarProps> = ({
               ? 'Frozen model feature importance and authentic training sensor trajectories'
               : currentView === 'datasets'
               ? 'NASA C-MAPSS raw observations, engine indexes, and dataset profiling'
+              : currentView === 'live-prediction'
+              ? 'Manual sequential cycle entry and causal RUL inference via Phase 5 backend'
               : isPredictions
               ? 'Official test engine RUL endpoints and error decomposition'
               : 'NASA C-MAPSS turbofan degradation benchmark'}
