@@ -80,6 +80,9 @@ frontend/public/data/phase5/
 frontend/public/data/stage4/
 frontend/public/data/datasets/
 
+# Netlify CLI link state
+.netlify/
+
 # Agent artifacts
 .agents/
 skills-lock.json
